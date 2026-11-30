@@ -25,8 +25,8 @@ function nav(v,k,c){
  var br=BRANDS.map(function(b){var on=k==b.key,s="";
   if(on)s=CATS.filter(function(x){return inC(k,x).length}).map(function(x){return '<a class="sub'+(c==x?" on":"")+'" href="#'+k+'/'+x.toLowerCase()+'">'+x+'<span>'+inC(k,x).length+'</span></a>'}).join("");
   return '<a href="#'+b.key+'" class="'+(on&&!c?"on":"")+'">'+b.label+'<span>'+inB(b.key).length+'</span></a>'+s}).join("");
- $("rail").innerHTML='<a class="logo" href="#all" aria-label="'+S.name+' home"><img src="images/logo.png" alt="'+S.name+'"></a><small>Brands</small><nav>'+br+'</nav><div class="foot"><a class="sell'+(v=="merchants"?" on":"")+'" href="#merchants">Sell with us <span class="soon">Coming soon</span></a><a class="btn" href="https://wa.me/'+S.whatsapp+'" target="_blank" rel="noopener">Chat on WhatsApp</a></div>';
- $("mtop").innerHTML='<a class="logo" href="#all"><img src="images/logo.png" alt="'+S.name+'"></a><div class="mchips"><a href="#all" class="'+(v=="home"?"on":"")+'">Home</a>'+BRANDS.map(function(b){return '<a href="#'+b.key+'" class="'+(k==b.key?"on":"")+'">'+b.label+'</a>'}).join("")+'<a href="#merchants" class="'+(v=="merchants"?"on":"")+'">Sell with us</a></div>';
+ $("rail").innerHTML='<a class="logo" href="#all" aria-label="'+S.name+' home"><img src="images/logo.png" alt="'+S.name+'"></a><div class="bsn"><a class="'+(v=="buy"?"on":"")+'" href="#buy">Buy</a><a class="'+(v=="sell"?"on":"")+'" href="#sell">Sell</a><a class="'+(v=="swap"?"on":"")+'" href="#swap">Swap</a></div><small>Brands</small><nav>'+br+'</nav><div class="foot"><a class="sell'+(v=="merchants"?" on":"")+'" href="#merchants">Become a vendor <span class="soon">Coming soon</span></a><a class="btn" href="https://wa.me/'+S.whatsapp+'" target="_blank" rel="noopener">Chat on WhatsApp</a></div>';
+ $("mtop").innerHTML='<a class="logo" href="#all"><img src="images/logo.png" alt="'+S.name+'"></a><div class="mchips"><a href="#all" class="'+(v=="home"?"on":"")+'">Home</a>'+BRANDS.map(function(b){return '<a href="#'+b.key+'" class="'+(k==b.key?"on":"")+'">'+b.label+'</a>'}).join("")+'<a href="#buy" class="'+(v=="buy"?"on":"")+'">Buy</a><a href="#sell" class="'+(v=="sell"?"on":"")+'">Sell</a><a href="#swap" class="'+(v=="swap"?"on":"")+'">Swap</a><a href="#merchants" class="'+(v=="merchants"?"on":"")+'">Sell with us</a></div>';
 }
 function cards(l){return l.length?l.map(function(p){return '<button type="button" class="card" data-open="'+p.id+'"><div class="pic"><span class="tag">'+p.s+'</span>'+art(p)+'</div><div class="m"><small>'+BR[p.b].label+' · '+p.cat+'</small><h3>'+p.n+'</h3><b>'+money(p.p)+'</b></div></button>'}).join(""):'<p class="empty">No devices match your search.</p>'}
 function sorted(l){l=l.slice();if(st.sort=="low")l.sort(function(a,b){return a.p-b.p});if(st.sort=="high")l.sort(function(a,b){return b.p-a.p});return l}
@@ -35,7 +35,7 @@ function panel(k){
  $("panel").innerHTML='<div class="pn">'+['a','b','c'].map(function(c,i){return l[i==1?0:i==0?1:2]?'<div class="pi '+c+'">'+art(l[i==1?0:i==0?1:2])+'</div>':''}).join("")+'</div><div class="pl"><b>'+BR[k].label+'</b><span>'+inB(k).length+' devices</span></div>';
 }
 function home(){
- return '<div class="home"><div><h1>Find your next device.</h1><p class="lead">Genuine phones, laptops and tablets. Start with a brand.</p><div class="dir" id="dir">'+BRANDS.map(function(b){return '<a href="#'+b.key+'" data-b="'+b.key+'"><b>'+b.label+'</b><span>'+inB(b.key).length+' devices</span></a>'}).join("")+'</div><a class="note2" href="#merchants"><span class="soon">Coming soon</span> Sell your gadgets on TechByClinton</a></div><div class="panel" id="panel" aria-hidden="true"></div></div>';
+ return '<div class="home"><div><h1>Find your next device.</h1><p class="lead">Buy, sell or swap verified phones, laptops and tablets.</p><div class="bss"><a href="#buy"><b>Buy</b><span>Verified devices</span></a><a href="#sell"><b>Sell</b><span>Get an offer</span></a><a href="#swap"><b>Swap</b><span>Trade up</span></a></div><p class="lead" style="margin-top:18px">Or start with a brand.</p><div class="dir" id="dir">'+BRANDS.map(function(b){return '<a href="#'+b.key+'" data-b="'+b.key+'"><b>'+b.label+'</b><span>'+inB(b.key).length+' devices</span></a>'}).join("")+'</div><a class="note2" href="#merchants"><span class="soon">Coming soon</span> Sell your gadgets on TechByClinton</a></div><div class="panel" id="panel" aria-hidden="true"></div></div>';
 }
 function pick(k){
  var cs=CATS.filter(function(c){return inC(k,c).length});
@@ -48,13 +48,43 @@ function list(k,c){
 function merchants(){
  return '<div class="mer"><div><span class="soon">Coming soon</span><h1>Sell your gadgets on TechByClinton</h1><p class="lead">We are opening the platform to verified merchants. Phone dealers, laptop sellers and gadget shops will be able to list products and reach more buyers. Join the waitlist and we will contact you first.</p></div><form id="mf"><h3 style="font-size:26px">Join the merchant waitlist</h3><input name="biz" placeholder="Business name" required><input name="contact" placeholder="Phone or email" required><textarea name="what" rows="3" placeholder="What do you sell?"></textarea><button class="btn" type="submit">Join the waitlist</button><p class="note" id="mn" role="status"></p></form></div>';
 }
+
+/* ---- Device Commerce additions: passport, BUY / SELL / SWAP ---- */
+function did(p){var h=0,i;for(i=0;i<p.id.length;i++)h=(h*31+p.id.charCodeAt(i))%100000;return "TBC-"+("00000"+h).slice(-5)}
+function store(p){var m=(p.n+" "+p.sp.join(" ")).match(/(\d+)\s?(GB|TB)/i);return m?m[1]+m[2].toUpperCase():"Not listed"}
+function passport(p){
+ var v=S.verified!==false,bat=(window.BATTERY||{})[p.id],ph=p.cat=="Phones",
+ id=p.cat=="Laptops"?"Serial number checked":"IMEI / serial number checked",
+ chk=[id,ph?"Not blacklisted or network-locked":"Activation and account lock checked","Screen and body inspected","Battery tested","All functions tested"],
+ rows=[["Device ID",did(p)],["Model",p.n],["Storage",store(p)],["Condition",p.s],["Battery health",bat||"Tested at handover"],["Status",v?"Verified by TBC":"Awaiting verification"]];
+ return '<section class="pass"><h4>Device Passport'+(v?'<span class="vf">Verified</span>':'')+'</h4><dl>'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join("")+'</dl><h5>Inspection checklist</h5><ul class="chk">'+chk.map(function(x){return '<li class="'+(v?"ok":"")+'">'+x+'</li>'}).join("")+'</ul><p class="vend">Sold by <b>'+(S.vendor||S.name)+'</b> · verified vendor on TBC</p></section>';
+}
+function flow(){
+ var st=[["Agree","Customer and vendor agree the price"],["Pay","Customer pays; TBC holds the payment"],["Ship","Vendor hands the device to delivery"],["Deliver","Customer confirms the device"],["Support","TBC helps if anything is wrong"]];
+ return '<ol class="flow">'+st.map(function(x,i){return '<li><i>'+(i+1)+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("")+'</ol>';
+}
+function buyView(){return '<div class="hd"><div><h1>Buy a device</h1><p>Every device comes with a Device Passport.</p></div></div><div class="grid">'+cards(sorted(P))+'</div>'+'<h3 class="fh">How a purchase works</h3>'+flow()}
+function opts(a){return a.map(function(x){return '<option>'+x+'</option>'}).join("")}
+var CON=["Like new","Good","Fair","Cracked or faulty"];
+function sellView(){
+ return '<div class="mer"><div><span class="soon">SELL</span><h1>Sell your device</h1><p class="lead">Tell us about your phone, laptop or tablet. We verify it, make you an offer, and pay you once the device is confirmed.</p>'+flow()+'</div><form id="sf"><h3 style="font-size:26px">Get an offer</h3><select name="brand" required><option value="">Brand</option>'+opts(BRANDS.map(function(b){return b.label}))+'</select><input name="model" placeholder="Model, e.g. iPhone 13" required><input name="storage" placeholder="Storage, e.g. 128GB"><select name="cond" required><option value="">Condition</option>'+opts(CON)+'</select><input name="who" placeholder="Your name and phone number" required><button class="btn" type="submit">Send on WhatsApp</button><p class="note">We never ask for your passcode. Your IMEI is checked during verification.</p></form></div>';
+}
+function swapView(){
+ var o=P.map(function(p){return '<option>'+p.n+' ('+money(p.p)+')</option>'}).join("");
+ return '<div class="mer"><div><span class="soon">SWAP</span><h1>Swap your device</h1><p class="lead">Trade your current device for another one. We value yours, you choose what you want, and you pay or receive the difference.</p>'+flow()+'</div><form id="wf"><h3 style="font-size:26px">Start a swap</h3><input name="mine" placeholder="Your device, e.g. iPhone 12 128GB" required><select name="cond" required><option value="">Condition of your device</option>'+opts(CON)+'</select><select name="want" required><option value="">Device you want</option>'+o+'</select><input name="who" placeholder="Your name and phone number" required><button class="btn" type="submit">Send on WhatsApp</button><p class="note">We reply with a valuation and the difference to pay.</p></form></div>';
+}
+function wa(t){window.open("https://wa.me/"+S.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener")}
+function fd(f){var o={};[].forEach.call(f.elements,function(e){if(e.name)o[e.name]=e.value});return o}
 var cur={v:"home",k:"",c:""};
 function render(){
  var h=location.hash.slice(1),a=h.split("/"),k=BR[a[0]]?a[0]:"",c=a[1]=="all"?"All":(CATS.filter(function(x){return x.toLowerCase()==a[1]})[0]||"");
- var v=h=="merchants"?"merchants":k?(c?"list":"pick"):"home";cur={v:v,k:k,c:c};
+ var v=/^(merchants|buy|sell|swap)$/.test(h)?h:k?(c?"list":"pick"):"home";cur={v:v,k:k,c:c};
  nav(v=="list"||v=="pick"?"brand":v,k,c);var el=$("view");
  if(st.q){results();return}
- if(v=="merchants"){el.innerHTML=merchants();$("mf").onsubmit=function(e){e.preventDefault();var f=e.target;location.href="mailto:"+S.email+"?subject="+encodeURIComponent("Merchant waitlist: "+f.biz.value)+"&body="+encodeURIComponent("Business: "+f.biz.value+"\nContact: "+f.contact.value+"\nSells: "+f.what.value);$("mn").textContent="Thank you. Your email app will open so you can send your details."}}
+ if(v=="buy")el.innerHTML=buyView();
+ else if(v=="sell"){el.innerHTML=sellView();$("sf").onsubmit=function(e){e.preventDefault();var d=fd(e.target);wa("Hello "+S.name+", I want to SELL my device.\nBrand: "+d.brand+"\nModel: "+d.model+"\nStorage: "+d.storage+"\nCondition: "+d.cond+"\nName/phone: "+d.who)}}
+ else if(v=="swap"){el.innerHTML=swapView();$("wf").onsubmit=function(e){e.preventDefault();var d=fd(e.target);wa("Hello "+S.name+", I want to SWAP.\nMy device: "+d.mine+" ("+d.cond+")\nI want: "+d.want+"\nName/phone: "+d.who)}}
+ else if(v=="merchants"){el.innerHTML=merchants();$("mf").onsubmit=function(e){e.preventDefault();var f=e.target;location.href="mailto:"+S.email+"?subject="+encodeURIComponent("Merchant waitlist: "+f.biz.value)+"&body="+encodeURIComponent("Business: "+f.biz.value+"\nContact: "+f.contact.value+"\nSells: "+f.what.value);$("mn").textContent="Thank you. Your email app will open so you can send your details."}}
  else if(v=="home"){el.innerHTML=home();panel("iphone");var d=$("dir");d.onmouseover=d.onfocusin=function(e){var t=e.target.closest("[data-b]");if(t)panel(t.getAttribute("data-b"))}}
  else if(v=="pick")el.innerHTML=pick(k);
  else{el.innerHTML=list(k,c);$("sort").value=st.sort;$("grid").innerHTML=cards(sorted(inC(k,c)))}
@@ -68,7 +98,7 @@ function results(){
 function open(id){
  var p=P.filter(function(x){return x.id==id})[0];if(!p)return;
  var msg=encodeURIComponent("Hello "+S.name+", I want to order the "+p.n+" ("+money(p.p)+").");
- $("drawer").innerHTML='<button class="x" id="close">Close</button><div class="big" id="big">'+art(p)+'</div>'+(p.im.length>1?'<div class="thumbs">'+p.im.map(function(m,i){return '<button type="button" data-th="'+i+'" aria-pressed="'+(i==0)+'" aria-label="Photo '+(i+1)+'"><img src="images/'+m+'" alt=""></button>'}).join("")+'</div>':'')+'<small style="color:var(--muted)">'+BR[p.b].label+' · '+p.s+'</small><h2>'+p.n+'</h2><div class="pr">'+money(p.p)+'</div><ul>'+p.sp.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><a class="btn" href="https://wa.me/'+S.whatsapp+'?text='+msg+'" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn line" href="https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent("Hello, I have a question about the "+p.n)+'" target="_blank" rel="noopener">Ask a question</a>';
+ $("drawer").innerHTML='<button class="x" id="close">Close</button><div class="big" id="big">'+art(p)+'</div>'+(p.im.length>1?'<div class="thumbs">'+p.im.map(function(m,i){return '<button type="button" data-th="'+i+'" aria-pressed="'+(i==0)+'" aria-label="Photo '+(i+1)+'"><img src="images/'+m+'" alt=""></button>'}).join("")+'</div>':'')+'<small style="color:var(--muted)">'+BR[p.b].label+' · '+p.s+'</small><h2>'+p.n+'</h2><div class="pr">'+money(p.p)+'</div><ul>'+p.sp.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+passport(p)+'<a class="btn" href="https://wa.me/'+S.whatsapp+'?text='+msg+'" target="_blank" rel="noopener">Order on WhatsApp</a><a class="btn line" href="https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent("Hello, I have a question about the "+p.n)+'" target="_blank" rel="noopener">Ask a question</a>';
  document.body.classList.add("open");$("close").focus();
  [].forEach.call($("drawer").querySelectorAll("[data-th]"),function(b){b.onclick=function(){$("big").innerHTML=art(p,+b.getAttribute("data-th"));[].forEach.call($("drawer").querySelectorAll("[data-th]"),function(o){o.setAttribute("aria-pressed",o==b)})}});
 }
