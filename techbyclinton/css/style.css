@@ -91,3 +91,31 @@ body.open #veil{opacity:1;pointer-events:auto}body.open #drawer{transform:none}
  .cat:nth-child(2){margin-top:0}.cat{min-height:260px}
  .mer{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card h3{font-size:16px}
 }
+
+/* Device Commerce additions */
+.bss{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+.bss a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}
+.bss a b{font-family:"Space Grotesk",sans-serif;font-size:22px}
+.bss a span{font-size:13px;opacity:.7}
+.bss a:hover{border-color:var(--accent)}
+.bsn{display:flex;gap:6px;margin:14px 0}
+.bsn a{flex:1;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}
+.bsn a.on{border-color:var(--accent);color:var(--accent)}
+.pass{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px}
+.pass h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:16px}
+.pass h5{margin:14px 0 6px;font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.pass .vf{font-size:12px;padding:3px 8px;border-radius:99px;background:#1f9d6a;color:#fff}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px}
+.pass dt{opacity:.65}.pass dd{margin:0;text-align:right}
+.pass .chk{list-style:none;margin:0;padding:0;font-size:14px}
+.pass .chk li{padding:4px 0 4px 22px;position:relative}
+.pass .chk li:before{content:"\25CB";position:absolute;left:0}
+.pass .chk li.ok:before{content:"\2713";color:#1f9d6a;font-weight:700}
+.pass .vend{margin:12px 0 0;font-size:13px;opacity:.75}
+.flow{list-style:none;display:grid;gap:10px;margin:20px 0;padding:0}
+.flow li{display:grid;grid-template-columns:30px 70px 1fr;gap:10px;align-items:center;font-size:14px}
+.flow i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:1px solid currentColor}
+.flow span{opacity:.7}
+.fh{margin:28px 0 0;font-size:22px}
+form select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 18px;font:inherit}
+@media(max-width:560px){.bss{grid-template-columns:1fr}.bsn{display:none}}
