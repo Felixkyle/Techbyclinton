@@ -2,8 +2,14 @@
 window.SHOP={
   name:"TechByClinton",
   whatsapp:"2340000000000",          // your WhatsApp number, country code first, no + or spaces
-  email:"hello@techbyclinton.com"    // where merchant sign-ups are sent
+  email:"hello@techbyclinton.com",   // where merchant sign-ups are sent
+  vendor:"TechByClinton",            // the vendor store shown on each device
+  verified:true                      // set false if devices are not yet verified before sale
 };
+
+/* Battery health per device (optional). key = device name in lowercase with dashes. Example:
+   window.BATTERY={"iphone-14-128gb":"89%"}; */
+window.BATTERY={};
 
 /* Brands shown in the sidebar. key = used in the web address. */
 window.BRANDS=[
